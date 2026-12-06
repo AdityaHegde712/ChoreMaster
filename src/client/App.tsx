@@ -143,7 +143,7 @@ export function App() {
         <div className="w-full max-w-sm rounded-lg border border-[#2a2a2a] bg-[#181818] p-6 flex flex-col gap-5 text-center">
           <div className="flex flex-col gap-1">
             <h1 className="text-lg font-semibold text-[#e0e0e0]">
-              ChoreMaster — Apartment 327
+              ChoreMaster
             </h1>
             <p className="text-xs text-[#9a9a9a]">
               Roommate chore rotation &amp; shared queue tracker.
@@ -179,7 +179,7 @@ export function App() {
         <div className="mx-auto max-w-5xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <h1 className="text-sm sm:text-base font-semibold text-[#e0e0e0] truncate">
-              ChoreMaster — Apt 327
+              ChoreMaster
             </h1>
           </div>
 

@@ -12,11 +12,11 @@ export type ChoreId =
   | "K";
 
 export type RoommateId =
-  | "aditya"
-  | "kushagra"
-  | "himanshu"
-  | "krishna"
-  | "nitish";
+  | "member_1"
+  | "member_2"
+  | "member_3"
+  | "member_4"
+  | "member_5";
 
 export type ChoreWeight = "Low" | "High" | null;
 
@@ -101,39 +101,39 @@ export const CHORES: Record<ChoreId, ChoreDefinition> = {
 
 export const DAILY_ROTATION: Record<number, Record<RoommateId, ChoreId[]>> = {
   0: {
-    aditya: ["F", "C", "K"],
-    kushagra: ["I", "A"],
-    himanshu: ["H", "D"],
-    krishna: ["G", "B"],
-    nitish: ["J", "E"],
+    member_1: ["F", "C", "K"],
+    member_2: ["I", "A"],
+    member_3: ["H", "D"],
+    member_4: ["G", "B"],
+    member_5: ["J", "E"],
   },
   1: {
-    aditya: ["I", "A"],
-    kushagra: ["H", "D"],
-    himanshu: ["G", "B"],
-    krishna: ["J", "E"],
-    nitish: ["F", "C", "K"],
+    member_1: ["I", "A"],
+    member_2: ["H", "D"],
+    member_3: ["G", "B"],
+    member_4: ["J", "E"],
+    member_5: ["F", "C", "K"],
   },
   2: {
-    aditya: ["H", "D"],
-    kushagra: ["G", "B"],
-    himanshu: ["J", "E"],
-    krishna: ["F", "C", "K"],
-    nitish: ["I", "A"],
+    member_1: ["H", "D"],
+    member_2: ["G", "B"],
+    member_3: ["J", "E"],
+    member_4: ["F", "C", "K"],
+    member_5: ["I", "A"],
   },
   3: {
-    aditya: ["G", "B"],
-    kushagra: ["J", "E"],
-    himanshu: ["F", "C", "K"],
-    krishna: ["I", "A"],
-    nitish: ["H", "D"],
+    member_1: ["G", "B"],
+    member_2: ["J", "E"],
+    member_3: ["F", "C", "K"],
+    member_4: ["I", "A"],
+    member_5: ["H", "D"],
   },
   4: {
-    aditya: ["J", "E"],
-    kushagra: ["F", "C", "K"],
-    himanshu: ["I", "A"],
-    krishna: ["H", "D"],
-    nitish: ["G", "B"],
+    member_1: ["J", "E"],
+    member_2: ["F", "C", "K"],
+    member_3: ["I", "A"],
+    member_4: ["H", "D"],
+    member_5: ["G", "B"],
   },
 };
 

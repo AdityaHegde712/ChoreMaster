@@ -1,8 +1,8 @@
-# RFC: ChoreMaster Apartment 327 Architecture Specification
+# RFC: ChoreMaster Shared Apartment Architecture Specification
 
 ## 1. Business Context & Drivers
 - **Goal**: Provide a mobile-first apartment chore dashboard accessible on any Wi-Fi or internet connection.
-- **Target Users**: Five roommates in Apartment 327 (Aditya, Krishna, Kushagra, Himanshu, Nitish).
+- **Target Users**: Five roommates in a shared apartment (`member_1` through `member_5`).
 - **Primary Workflows**:
   1. View today's deterministic `(dayOfMonth % 5)` chore assignments (`A` through `K`).
   2. View current assignees for four sequential queues (`wet_waste`, `dry_waste`, `boxes_other`, `sink_cleanup`).
@@ -27,7 +27,7 @@
 ## 3. System Architecture & Interaction Loops
 
 ### Primary Interaction Loops
-1. **Authentication Loop (No Sign-Up)**: User clicks "Sign in with Google" -> Worker redirects to Google OAuth -> Callback checks `email_verified === true` and looks up `LOWER(email)` in D1 `users` -> If absent, Worker returns `403 Forbidden` -> If present, Worker reads `role` (`'admin'` for `adityahegde712@gmail.com`, `'member'` for others) and sets an HMAC-SHA256 signed HTTP-only cookie.
+1. **Authentication Loop (No Sign-Up)**: User clicks "Sign in with Google" -> Worker redirects to Google OAuth -> Callback checks `email_verified === true` and looks up `LOWER(email)` in D1 `users` -> If absent, Worker returns `403 Forbidden` -> If present, Worker reads `role` (`'admin'` for `admin@example.com`, `'member'` for others) and sets an HMAC-SHA256 signed HTTP-only cookie.
 2. **Dashboard Read Loop**: Client requests `GET /api/dashboard` -> Worker computes `dayOfMonth % 5` in `APP_TIMEZONE` -> Worker queries D1 `trackers` and `audit_log` (last 20 events) -> Client renders daily cards and sequential queue cards.
 3. **Admin Mutation Loop**: Admin clicks Check Off, Skip, or Swap -> Client sends `POST /api/trackers/:id/{action}` -> Worker verifies `admin` role -> Worker updates `trackers` and inserts `audit_log` inside one D1 batch transaction -> Client refreshes dashboard state.
 

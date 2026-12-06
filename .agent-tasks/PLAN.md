@@ -1,9 +1,9 @@
-# Execution Blueprint: ChoreMaster (Apartment 327)
+# Execution Blueprint: ChoreMaster (Shared Apartment)
 
 ## Phase 1: Spike, Repo Init & CI Setup (~1 hour)
 - [x] Action 1: Initialize Git repository on `main` (`git init -b main`) with `.gitignore` and `.env.example` (OAuth client ID/secret, `SESSION_SECRET`, `APP_TIMEZONE`).
 - [x] Action 2: Scaffold Vite + React + TypeScript + Hono + Wrangler (`wrangler.toml` with Static Assets and D1 binding).
-- [x] Action 3: Create D1 schema migration (`migrations/0001_init.sql`) and seed template (`migrations/0002_seed.sql.example`) mapping `adityahegde712@gmail.com` as `admin` and the 4 roommates as `member`.
+- [x] Action 3: Create D1 schema migration (`migrations/0001_init.sql`) and seed template (`migrations/0002_seed.sql.example`) mapping `admin@example.com` as `admin` and the 4 roommates as `member`.
 - [x] Action 4: Add `.github/workflows/ci.yml` running `npm ci`, `npm run typecheck`, `npm run lint`, and `npm test` on `main`.
 - **Exit Criteria**: `npx wrangler d1 migrations apply --local` succeeds, `npm run build` succeeds, and local Worker responds `200 OK` on `/api/health`.
 

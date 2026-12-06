@@ -36,33 +36,33 @@ function createMockD1(): {
 } {
   const users: UserRow[] = [
     {
-      id: "aditya",
-      name: "Aditya Hegde",
-      email: "adityahegde712@gmail.com",
+      id: "member_1",
+      name: "Member 1",
+      email: "admin@example.com",
       role: "admin",
     },
     {
-      id: "krishna",
-      name: "Krishna Mula",
-      email: "krishna@example.com",
+      id: "member_4",
+      name: "Member 4",
+      email: "member4@example.com",
       role: "member",
     },
     {
-      id: "kushagra",
-      name: "Kushagra Bainsla",
-      email: "kushagra@example.com",
+      id: "member_2",
+      name: "Member 2",
+      email: "member2@example.com",
       role: "member",
     },
     {
-      id: "himanshu",
-      name: "Himanshu Jain",
-      email: "himanshu@example.com",
+      id: "member_3",
+      name: "Member 3",
+      email: "member3@example.com",
       role: "member",
     },
     {
-      id: "nitish",
-      name: "Nitish Kumar",
-      email: "nitish@example.com",
+      id: "member_5",
+      name: "Member 5",
+      email: "member5@example.com",
       role: "member",
     },
   ];
@@ -72,11 +72,11 @@ function createMockD1(): {
       id: "wet_waste",
       label: "Wet Waste",
       queue_order: JSON.stringify([
-        "kushagra",
-        "nitish",
-        "himanshu",
-        "aditya",
-        "krishna",
+        "member_2",
+        "member_5",
+        "member_3",
+        "member_1",
+        "member_4",
       ]),
       current_index: 0,
       override_user_id: null,
@@ -86,11 +86,11 @@ function createMockD1(): {
       id: "dry_waste",
       label: "Dry Waste",
       queue_order: JSON.stringify([
-        "aditya",
-        "krishna",
-        "kushagra",
-        "nitish",
-        "himanshu",
+        "member_1",
+        "member_4",
+        "member_2",
+        "member_5",
+        "member_3",
       ]),
       current_index: 0,
       override_user_id: null,
@@ -100,11 +100,11 @@ function createMockD1(): {
       id: "boxes_other",
       label: "Boxes and others",
       queue_order: JSON.stringify([
-        "himanshu",
-        "aditya",
-        "krishna",
-        "kushagra",
-        "nitish",
+        "member_3",
+        "member_1",
+        "member_4",
+        "member_2",
+        "member_5",
       ]),
       current_index: 0,
       override_user_id: null,
@@ -114,11 +114,11 @@ function createMockD1(): {
       id: "sink_cleanup",
       label: "Sink Cleanup",
       queue_order: JSON.stringify([
-        "aditya",
-        "krishna",
-        "kushagra",
-        "himanshu",
-        "nitish",
+        "member_1",
+        "member_4",
+        "member_2",
+        "member_3",
+        "member_5",
       ]),
       current_index: 0,
       override_user_id: null,
@@ -319,8 +319,8 @@ describe("API contract & RBAC", () => {
     expect(body.trackers).toHaveLength(4);
     expect(body.trackers[0]).toMatchObject({
       id: "wet_waste",
-      currentUser: { id: "kushagra", name: "Kushagra Bainsla" },
-      nextUser: { id: "nitish", name: "Nitish Kumar" },
+      currentUser: { id: "member_2", name: "Member 2" },
+      nextUser: { id: "member_5", name: "Member 5" },
       isSwapped: false,
     });
     expect(Array.isArray(body.auditLog)).toBe(true);
@@ -366,7 +366,7 @@ describe("API contract & RBAC", () => {
             Origin: "http://localhost",
             "Content-Type": "application/json",
           },
-          body: action === "swap" ? JSON.stringify({ targetUserId: "aditya" }) : undefined,
+          body: action === "swap" ? JSON.stringify({ targetUserId: "member_1" }) : undefined,
         },
         env
       );
@@ -377,7 +377,7 @@ describe("API contract & RBAC", () => {
   it("POST /api/trackers/:id/complete, /skip, /swap succeed for admin and record audit_log", async () => {
     const adminCookie = await cookieFor(mockState.users[0]);
 
-    // 1. Swap wet_waste to aditya
+    // 1. Swap wet_waste to member_1
     const swapRes = await app.request(
       "http://localhost/api/trackers/wet_waste/swap",
       {
@@ -387,19 +387,19 @@ describe("API contract & RBAC", () => {
           Origin: "http://localhost",
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ targetUserId: "aditya", note: "Out of town" }),
+        body: JSON.stringify({ targetUserId: "member_1", note: "Out of town" }),
       },
       env
     );
     expect(swapRes.status).toBe(200);
-    expect(mockState.trackers[0].override_user_id).toBe("aditya");
+    expect(mockState.trackers[0].override_user_id).toBe("member_1");
     expect(mockState.trackers[0].current_index).toBe(0);
     expect(mockState.auditLog).toHaveLength(1);
     expect(mockState.auditLog[0]).toMatchObject({
       tracker_id: "wet_waste",
       action: "swap",
-      assigned_user_id: "aditya",
-      acted_by_user_id: "aditya",
+      assigned_user_id: "member_1",
+      acted_by_user_id: "member_1",
     });
 
     // 2. Complete wet_waste -> clears override, advances index 0 -> 1
@@ -421,7 +421,7 @@ describe("API contract & RBAC", () => {
     expect(mockState.auditLog[1]).toMatchObject({
       tracker_id: "wet_waste",
       action: "complete",
-      assigned_user_id: "aditya",
+      assigned_user_id: "member_1",
     });
 
     // 3. Skip wet_waste -> advances index 1 -> 2
@@ -443,7 +443,7 @@ describe("API contract & RBAC", () => {
     expect(mockState.auditLog[2]).toMatchObject({
       tracker_id: "wet_waste",
       action: "skip",
-      assigned_user_id: "nitish",
+      assigned_user_id: "member_5",
     });
   });
 

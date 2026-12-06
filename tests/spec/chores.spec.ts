@@ -102,39 +102,39 @@ describe("Chore definitions (docs/chores.md)", () => {
 describe("Daily (dayOfMonth % 5) rotation (docs/chores.md)", () => {
   it("maps indices 0..4 across all 5 roommates exactly per docs/chores.md", () => {
     expect(DAILY_ROTATION[0]).toEqual({
-      aditya: ["F", "C", "K"],
-      kushagra: ["I", "A"],
-      himanshu: ["H", "D"],
-      krishna: ["G", "B"],
-      nitish: ["J", "E"],
+      member_1: ["F", "C", "K"],
+      member_2: ["I", "A"],
+      member_3: ["H", "D"],
+      member_4: ["G", "B"],
+      member_5: ["J", "E"],
     });
     expect(DAILY_ROTATION[1]).toEqual({
-      aditya: ["I", "A"],
-      kushagra: ["H", "D"],
-      himanshu: ["G", "B"],
-      krishna: ["J", "E"],
-      nitish: ["F", "C", "K"],
+      member_1: ["I", "A"],
+      member_2: ["H", "D"],
+      member_3: ["G", "B"],
+      member_4: ["J", "E"],
+      member_5: ["F", "C", "K"],
     });
     expect(DAILY_ROTATION[2]).toEqual({
-      aditya: ["H", "D"],
-      kushagra: ["G", "B"],
-      himanshu: ["J", "E"],
-      krishna: ["F", "C", "K"],
-      nitish: ["I", "A"],
+      member_1: ["H", "D"],
+      member_2: ["G", "B"],
+      member_3: ["J", "E"],
+      member_4: ["F", "C", "K"],
+      member_5: ["I", "A"],
     });
     expect(DAILY_ROTATION[3]).toEqual({
-      aditya: ["G", "B"],
-      kushagra: ["J", "E"],
-      himanshu: ["F", "C", "K"],
-      krishna: ["I", "A"],
-      nitish: ["H", "D"],
+      member_1: ["G", "B"],
+      member_2: ["J", "E"],
+      member_3: ["F", "C", "K"],
+      member_4: ["I", "A"],
+      member_5: ["H", "D"],
     });
     expect(DAILY_ROTATION[4]).toEqual({
-      aditya: ["J", "E"],
-      kushagra: ["F", "C", "K"],
-      himanshu: ["I", "A"],
-      krishna: ["H", "D"],
-      nitish: ["G", "B"],
+      member_1: ["J", "E"],
+      member_2: ["F", "C", "K"],
+      member_3: ["I", "A"],
+      member_4: ["H", "D"],
+      member_5: ["G", "B"],
     });
   });
 
@@ -147,47 +147,47 @@ describe("Daily (dayOfMonth % 5) rotation (docs/chores.md)", () => {
     const daily = getDailyAssignments(utcDate, "America/Los_Angeles");
     expect(daily.dayOfMonth).toBe(1);
     expect(daily.dateIndex).toBe(1);
-    expect(daily.assignments.aditya.map((c) => c.id)).toEqual(["I", "A"]);
+    expect(daily.assignments.member_1.map((c) => c.id)).toEqual(["I", "A"]);
   });
 });
 
 describe("Sequential tracker state transitions", () => {
-  const queueOrder = ["kushagra", "nitish", "himanshu", "aditya", "krishna"];
+  const queueOrder = ["member_2", "member_5", "member_3", "member_1", "member_4"];
 
   it("complete clears override_user_id and advances current_index mod 5", () => {
     const initial: TrackerState = {
       queueOrder,
       currentIndex: 4,
-      overrideUserId: "aditya",
+      overrideUserId: "member_1",
     };
 
     const result = applyTrackerAction(initial, "complete");
-    expect(result.assignedUserId).toBe("aditya");
+    expect(result.assignedUserId).toBe("member_1");
     expect(result.nextState).toEqual({
       queueOrder,
       currentIndex: 0,
       overrideUserId: null,
     });
-    expect(result.effectiveCurrentUserId).toBe("kushagra");
-    expect(result.nextUserId).toBe("nitish");
+    expect(result.effectiveCurrentUserId).toBe("member_2");
+    expect(result.nextUserId).toBe("member_5");
   });
 
   it("skip clears override_user_id and advances current_index mod 5", () => {
     const initial: TrackerState = {
       queueOrder,
       currentIndex: 1,
-      overrideUserId: "himanshu",
+      overrideUserId: "member_3",
     };
 
     const result = applyTrackerAction(initial, "skip");
-    expect(result.assignedUserId).toBe("himanshu");
+    expect(result.assignedUserId).toBe("member_3");
     expect(result.nextState).toEqual({
       queueOrder,
       currentIndex: 2,
       overrideUserId: null,
     });
-    expect(result.effectiveCurrentUserId).toBe("himanshu");
-    expect(result.nextUserId).toBe("aditya");
+    expect(result.effectiveCurrentUserId).toBe("member_3");
+    expect(result.nextUserId).toBe("member_1");
   });
 
   it("swap sets override_user_id without advancing current_index and preserves next user", () => {
@@ -197,20 +197,20 @@ describe("Sequential tracker state transitions", () => {
       overrideUserId: null,
     };
 
-    const result = applyTrackerAction(initial, "swap", "aditya");
-    expect(result.assignedUserId).toBe("aditya");
+    const result = applyTrackerAction(initial, "swap", "member_1");
+    expect(result.assignedUserId).toBe("member_1");
     expect(result.nextState).toEqual({
       queueOrder,
       currentIndex: 0,
-      overrideUserId: "aditya",
+      overrideUserId: "member_1",
     });
-    expect(result.effectiveCurrentUserId).toBe("aditya");
-    expect(result.nextUserId).toBe("nitish");
+    expect(result.effectiveCurrentUserId).toBe("member_1");
+    expect(result.nextUserId).toBe("member_5");
 
     const view = getTrackerView(result.nextState);
     expect(view).toEqual({
-      currentUserId: "aditya",
-      nextUserId: "nitish",
+      currentUserId: "member_1",
+      nextUserId: "member_5",
       isSwapped: true,
     });
   });

@@ -44,7 +44,7 @@ Accepted
 ## Decision
 - Authenticate users via 1-click Google OAuth in the Cloudflare Worker with zero sign-up flow.
 - Pre-populate the 5 roommate emails in the D1 `users` table (via `wrangler d1 execute` or Worker secret, never committed to public Git).
-- Assign `role = 'admin'` to `adityahegde712@gmail.com` and `role = 'member'` to the 4 roommates.
+- Assign `role = 'admin'` to `admin@example.com` and `role = 'member'` to the 4 roommates.
 - Require `email_verified === true` from OAuth, then issue HMAC-SHA256 signed `HttpOnly`, `SameSite=Lax` session cookies.
 - Restrict `complete`, `skip`, and `swap` mutations to `role = 'admin'`.
 

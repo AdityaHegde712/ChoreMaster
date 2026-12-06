@@ -1,0 +1,14 @@
+name = "choremaster"
+main = "src/worker/index.ts"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "choremaster-db"
+database_id = "2a7061dc-eebe-42ae-986a-72b9d0a36c5d"
+migrations_dir = "migrations"

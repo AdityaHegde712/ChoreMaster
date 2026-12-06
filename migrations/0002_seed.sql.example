@@ -1,0 +1,14 @@
+-- Seed Template for ChoreMaster (copy to 0002_seed.local.sql or execute with real emails)
+
+INSERT OR IGNORE INTO users (id, name, email, role) VALUES
+  ('aditya', 'Aditya Hegde', 'admin@example.com', 'admin'),
+  ('krishna', 'Krishna Mula', 'roommate1@example.com', 'member'),
+  ('kushagra', 'Kushagra Bainsla', 'roommate2@example.com', 'member'),
+  ('himanshu', 'Himanshu Jain', 'roommate3@example.com', 'member'),
+  ('nitish', 'Nitish Kumar', 'roommate4@example.com', 'member');
+
+INSERT OR IGNORE INTO trackers (id, label, queue_order, current_index, override_user_id, updated_at) VALUES
+  ('wet_waste', 'Wet Waste', '["kushagra","nitish","himanshu","aditya","krishna"]', 0, NULL, '2026-01-01T00:00:00.000Z'),
+  ('dry_waste', 'Dry Waste', '["aditya","krishna","kushagra","nitish","himanshu"]', 0, NULL, '2026-01-01T00:00:00.000Z'),
+  ('boxes_other', 'Boxes and others', '["himanshu","aditya","krishna","kushagra","nitish"]', 0, NULL, '2026-01-01T00:00:00.000Z'),
+  ('sink_cleanup', 'Sink Cleanup', '["aditya","krishna","kushagra","himanshu","nitish"]', 0, NULL, '2026-01-01T00:00:00.000Z');
